@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quick Bite Restaurant online meal ordering application.">
+  <title>Quick Bite Restaurant | Order Online</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Quick Bite Restaurant home">
+      <span class="brand-mark">QB</span>
+      <span><small>FRESH • FAST • DELICIOUS</small><strong>Quick Bite <em>Restaurant</em></strong></span>
+    </a>
+    <a class="header-note" href="#order-form">Your meal, your way ↗</a>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ONLINE ORDERING</p>
+        <h1>Good food.<br><span>Good mood.</span></h1>
+        <p>Build your meal from our favourites. Review your order before confirming it.</p>
+        <a class="text-link" href="#menu-section">Explore the menu ↓</a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Burger, fries and drink illustration">
+        <span class="hero-orbit"></span><span class="hero-food">🍔</span>
+        <span class="hero-fries">🍟</span><span class="hero-drink">🥤</span>
+        <span class="hero-sticker">MADE<br>FRESH!</span>
+      </div>
+    </section>
+
+    <section class="order-layout" id="order-form">
+      <div class="main-column">
+        <section class="panel" aria-labelledby="customer-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">STEP 01</p><h2 id="customer-heading">Your details</h2></div>
+            <span class="step-tag">Customer information</span>
+          </div>
+          <form id="customer-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="customer-name">Customer name <b>*</b></label>
+                <input id="customer-name" type="text" placeholder="e.g. Insa Hassan" autocomplete="name" required>
+                <small class="field-error" id="name-error"></small>
+              </div>
+              <div class="field">
+                <label for="contact-number">Contact number <b>*</b></label>
+                <input id="contact-number" type="tel" placeholder="03XX-XXXXXXX" autocomplete="tel" required>
+                <small class="field-error" id="contact-error"></small>
+              </div>
+              <div class="field field-wide">
+                <label for="order-type">Order type <b>*</b></label>
+                <select id="order-type" required>
+                  <option value="">Choose how you want your order</option>
+                  <option>Dine-in</option><option>Takeaway</option><option>Home Delivery</option>
+                </select>
+                <small class="field-error" id="type-error"></small>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Start order <span>→</span></button>
+              <p class="helper-text">Complete your details before placing an order.</p>
+            </div>
+            <p class="status-message" id="customer-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel" id="menu-section" aria-labelledby="menu-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">STEP 02</p><h2 id="menu-heading">Build your meal</h2><p class="section-subtitle">Choose one option from each category.</p></div>
+            <span class="step-tag">All prices in PKR</span>
+          </div>
+          <div id="menu-container" class="menu-grid"></div>
+          <div class="quantity-row">
+            <div><label for="meal-quantity">Number of identical meals</label><p class="helper-text">Choose between 1 and 10 meals.</p></div>
+            <div class="quantity-control">
+              <button type="button" class="quantity-btn" id="quantity-minus" aria-label="Decrease meals">−</button>
+              <input id="meal-quantity" type="number" min="1" max="10" value="1">
+              <button type="button" class="quantity-btn" id="quantity-plus" aria-label="Increase meals">+</button>
+            </div>
+          </div>
+          <div class="live-total">
+            <div><strong>Live subtotal</strong><p>Updates when an item or quantity changes.</p></div>
+            <strong id="live-subtotal" aria-live="polite">PKR 0</strong>
+          </div>
+          <div class="order-actions">
+            <button type="button" class="btn btn-primary" id="place-order-btn">Place order →</button>
+            <button type="button" class="btn btn-outline" id="reset-btn">Reset</button>
+          </div>
+          <p class="status-message" id="order-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="summary-card">
+          <p class="eyebrow">YOUR ORDER</p><h2>A little preview</h2>
+          <div class="summary-icon">🧾</div>
+          <p class="summary-copy">Your live subtotal appears here as you customize your meal.</p>
+          <div class="summary-line"><span>Selected categories</span><strong id="selected-count">0 / 6</strong></div>
+          <div class="summary-line"><span>Meals</span><strong id="summary-meals">1</strong></div>
+          <div class="summary-line summary-total"><span>Subtotal</span><strong id="summary-subtotal">PKR 0</strong></div>
+          <p class="summary-tip">✦ You can modify your choices before confirming.</p>
+        </section>
+        <section class="info-card"><span>☎</span><div><h3>Need a hand?</h3><p>Review your contact details and meal choices before placing your order.</p></div></section>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© <span id="current-year"></span> Quick Bite Restaurant</span><span>Freshly prepared. Happily served.</span></footer>
+
+  <div class="modal-backdrop" id="order-modal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div><p class="eyebrow">PLEASE REVIEW</p><h2 id="modal-title">Your order summary</h2><p class="section-subtitle">Check everything before confirming.</p></div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button>
+      </div>
+      <div id="modal-content" class="modal-content"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="modify-order-btn">Modify order</button>
+        <button type="button" class="btn btn-primary" id="confirm-order-btn">Confirm order ✓</button>
+      </div>
+      <p class="confirmation-message" id="confirmation-message" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
